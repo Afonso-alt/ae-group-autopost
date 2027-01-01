@@ -38,7 +38,12 @@ def url_da_imagem(caminho):
         repo = os.environ.get("GITHUB_REPOSITORY")
         if not repo:
             sys.exit("Defina IMAGE_BASE_URL (endereço público onde a pasta media/ está hospedada).")
-        base = f"https://raw.githubusercontent.com/{repo}/{os.environ.get('GITHUB_REF_NAME', 'main')}/"
+        ramo = os.environ.get('GITHUB_REF_NAME', 'main')
+        # o endereço raw do GitHub entrega MP4 como arquivo genérico; o jsDelivr entrega como video/mp4
+        if caminho.endswith('.mp4'):
+            base = f"https://cdn.jsdelivr.net/gh/{repo}@{ramo}/"
+        else:
+            base = f"https://raw.githubusercontent.com/{repo}/{ramo}/"
     return base.rstrip("/") + "/" + urllib.parse.quote(caminho)
 
 
