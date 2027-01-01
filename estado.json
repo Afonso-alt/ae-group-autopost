@@ -1,1 +1,6 @@
-{}
+{
+ "2027-01-01-post1": {
+  "status": "publicado",
+  "obs": "publicado manualmente a meia-noite de 01/01/2027, fora do robo"
+ }
+}
