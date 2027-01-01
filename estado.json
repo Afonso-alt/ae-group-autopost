@@ -2,5 +2,15 @@
  "2027-01-01-post1": {
   "status": "publicado",
   "obs": "publicado manualmente a meia-noite de 01/01/2027, fora do robo"
+ },
+ "2027-01-01-post2": {
+  "status": "publicado",
+  "media_id": "18154898686541663",
+  "em": "2027-01-01T20:41:48.919562+00:00"
+ },
+ "2027-01-01-story": {
+  "status": "publicado",
+  "media_id": "18108654902678570",
+  "em": "2027-01-01T20:42:01.803427+00:00"
  }
 }
