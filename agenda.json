@@ -659,5 +659,19 @@
   "tipo": "post",
   "imagem": "media/2027-01-31-post2.jpg",
   "legenda": "⭐ Tudo o que a Aê Group faz\n\n✅ Sites e portfólios\n✅ Agendamentos online\n✅ Bots de WhatsApp\n✅ CRM e controle de clientes\n✅ Aplicativos\n✅ Sistemas sob medida\n\nPara qualquer tipo de negócio.\n\n💬 Chama no direct e conta como é a sua rotina. A gente pensa na melhor solução.\n\n#aegroup #pequenosnegocios #empreendedorismo #aegroup #automacao"
+ },
+ {
+  "id": "2027-01-01-post2",
+  "quando": "2027-01-01T12:00:00-03:00",
+  "tipo": "post",
+  "imagem": "media/2027-01-01-post2.jpg",
+  "legenda": "🗓️ Ano novo, menos repetição!\n\nPara começar 2027 ganhando tempo:\n1️⃣ Anote o que você repete todo dia\n2️⃣ Escolha o que mais toma seu tempo\n3️⃣ Automatize essa tarefa primeiro\n\n💬 Chame no direct e conte como é a sua rotina.\n\n#aegroup #automacao #metas2027 #pequenosnegocios #empreendedorismo"
+ },
+ {
+  "id": "2027-01-01-story",
+  "quando": "2027-01-01T14:00:00-03:00",
+  "tipo": "story",
+  "imagem": "media/2027-01-01-story.jpg",
+  "legenda": ""
  }
 ]
