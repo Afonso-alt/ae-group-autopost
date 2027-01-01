@@ -43,19 +43,26 @@ def url_da_imagem(caminho):
 
 
 def publicar(item, ig_id, token):
-    params = {"image_url": url_da_imagem(item["imagem"])}
+    video = item.get("video")
+    if video:
+        params = {"video_url": url_da_imagem(video)}
+    else:
+        params = {"image_url": url_da_imagem(item["imagem"])}
     if item["tipo"] == "story":
         params["media_type"] = "STORIES"
     else:
         params["caption"] = item["legenda"]
+        if video:  # vídeo no feed é publicado como Reel
+            params["media_type"] = "REELS"
+            params["share_to_feed"] = "true"
     container = api("POST", f"{ig_id}/media", params, token)["id"]
-    for _ in range(30):  # espera o Instagram processar a imagem (até ~60 s)
+    for _ in range(60 if video else 30):  # espera o processamento (imagem ~60 s, vídeo ~5 min)
         status = api("GET", container, {"fields": "status_code"}, token).get("status_code")
         if status == "FINISHED":
             break
         if status in ("ERROR", "EXPIRED"):
             raise RuntimeError(f"Container com status {status}")
-        time.sleep(2)
+        time.sleep(5 if video else 2)
     else:
         raise RuntimeError("Tempo esgotado esperando o container ficar pronto")
     return api("POST", f"{ig_id}/media_publish", {"creation_id": container}, token)["id"]
@@ -116,7 +123,7 @@ def main():
     for item in fila[:MAX_POR_EXECUCAO]:
         rotulo = f'{item["id"]} ({item["tipo"]}, previsto {item["quando"]})'
         if a.dry_run:
-            print("[dry-run] publicaria:", rotulo, "->", url_da_imagem(item["imagem"]) if os.environ.get("IMAGE_BASE_URL") or os.environ.get("GITHUB_REPOSITORY") else item["imagem"])
+            print("[dry-run] publicaria:", rotulo, "->", url_da_imagem(item.get("video") or item["imagem"]) if os.environ.get("IMAGE_BASE_URL") or os.environ.get("GITHUB_REPOSITORY") else item.get("video") or item["imagem"])
             continue
         tentativas = estado.get(item["id"], {}).get("tentativas", 0) + 1
         try:

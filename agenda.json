@@ -673,5 +673,75 @@
   "tipo": "story",
   "imagem": "media/2027-01-01-story.jpg",
   "legenda": ""
+ },
+ {
+  "id": "2027-01-06-reel",
+  "quando": "2027-01-06T14:00:00-03:00",
+  "tipo": "post",
+  "video": "media/2027-01-06-video.mp4",
+  "legenda": "📓 Ainda controla a academia no caderno?\n\nCom o app, a presença fica no celular, a mensalidade fica à vista e a graduação deixa de ser no chute.\n\n💬 Chame no direct e aposente o caderno.\n\n#aegroup #academia #jiujitsu #artesmarciais #gestaodeacademia #aplicativo"
+ },
+ {
+  "id": "2027-01-06-video-story",
+  "quando": "2027-01-06T14:00:00-03:00",
+  "tipo": "story",
+  "video": "media/2027-01-06-video.mp4",
+  "legenda": ""
+ },
+ {
+  "id": "2027-01-09-reel",
+  "quando": "2027-01-09T14:00:00-03:00",
+  "tipo": "post",
+  "video": "media/2027-01-09-video.mp4",
+  "legenda": "🥋 Teste rápido, mestre: quantos alunos treinaram hoje? Quem já pode graduar? Quanto falta receber este mês?\n\nErrou alguma? Deixa o app contar.\n\n💬 Comenta quantas você sabia de cabeça.\n\n#aegroup #academia #jiujitsu #artesmarciais #gestaodeacademia #aplicativo"
+ },
+ {
+  "id": "2027-01-09-video-story",
+  "quando": "2027-01-09T14:00:00-03:00",
+  "tipo": "story",
+  "video": "media/2027-01-09-video.mp4",
+  "legenda": ""
+ },
+ {
+  "id": "2027-01-13-reel",
+  "quando": "2027-01-13T14:00:00-03:00",
+  "tipo": "post",
+  "video": "media/2027-01-13-video.mp4",
+  "legenda": "💬 Pergunte menos. Veja no app.\n\nQuem treinou, quem já pode graduar e o cadastro de aluno novo: ele preenche pelo link e você só aprova. ✅\n\n📲 Chame no direct para conhecer.\n\n#aegroup #academia #jiujitsu #artesmarciais #gestaodeacademia #aplicativo"
+ },
+ {
+  "id": "2027-01-13-video-story",
+  "quando": "2027-01-13T14:00:00-03:00",
+  "tipo": "story",
+  "video": "media/2027-01-13-video.mp4",
+  "legenda": ""
+ },
+ {
+  "id": "2027-01-20-reel",
+  "quando": "2027-01-20T14:00:00-03:00",
+  "tipo": "post",
+  "video": "media/2027-01-20-video.mp4",
+  "legenda": "🔔 Um dia na sua academia, com tudo avisado.\n\nAviso no mural, ponto batido, pagamento confirmado e graduação: o aluno fica sabendo pelo app.\n\n💬 Chame no direct e leve isso para o seu tatame.\n\n#aegroup #academia #jiujitsu #artesmarciais #gestaodeacademia #aplicativo"
+ },
+ {
+  "id": "2027-01-20-video-story",
+  "quando": "2027-01-20T14:00:00-03:00",
+  "tipo": "story",
+  "video": "media/2027-01-20-video.mp4",
+  "legenda": ""
+ },
+ {
+  "id": "2027-01-27-reel",
+  "quando": "2027-01-27T14:00:00-03:00",
+  "tipo": "post",
+  "video": "media/2027-01-27-video.mp4",
+  "legenda": "📱 Presença, graduação, Pix, vídeos e mural: 1 app só.\n\nA parceira do seu tatame.\n\n💬 Fale com a Aê Group no direct.\n\n#aegroup #academia #jiujitsu #artesmarciais #gestaodeacademia #aplicativo"
+ },
+ {
+  "id": "2027-01-27-video-story",
+  "quando": "2027-01-27T14:00:00-03:00",
+  "tipo": "story",
+  "video": "media/2027-01-27-video.mp4",
+  "legenda": ""
  }
 ]

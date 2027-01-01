@@ -50,6 +50,9 @@ Para publicar só um item de teste: `python publicar.py --id 2027-01-02-post1`. 
 - **Stories com enquete ou caixinha** (marcados `"interativo": true`) **não são publicados**: a API não aceita adesivos. Ficam como `manual`, para você postar pelo app e colocar o adesivo. Para publicar mesmo assim, crie a variável `PUBLICAR_STORIES_INTERATIVOS=true` no workflow.
 - Limite da Meta: 100 publicações por dia. Aqui são 3.
 
+## Vídeos
+Um item pode ter `"video": "media/arquivo.mp4"` no lugar de `imagem` (MP4 H.264/AAC, 9:16). Em `post` sai como Reel; em `story`, como story em vídeo.
+
 ## Manutenção
 - **Token:** a validade é a escolhida na configuração do Unified Login. Antes de vencer, gere um novo no painel e atualize o secret `IG_ACCESS_TOKEN`. Ele também deixa de funcionar se o app sair do portfólio empresarial.
 - **Novo conteúdo:** coloque o JPEG (até 8 MB) em `media/` e adicione um item em `agenda.json`.
