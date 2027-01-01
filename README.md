@@ -11,7 +11,7 @@ Roda de graça no GitHub Actions, a cada 15 minutos. Nenhum servidor seu precisa
 - `publicar.py`: o publicador. Só usa a biblioteca padrão do Python.
 - `estado.json`: o que já foi publicado (o próprio robô atualiza).
 - `.github/workflows/publicar.yml`: agenda a execução a cada 15 minutos.
-- `renovar_token.py`: renova o token de acesso (vale 60 dias).
+- `renovar_token.py`: só serve para tokens antigos do "login do Instagram"; **não é usado** com o Unified Login.
 
 ## Configuração (uma vez só)
 
@@ -19,22 +19,21 @@ Roda de graça no GitHub Actions, a cada 15 minutos. Nenhum servidor seu precisa
 A conta precisa ser **profissional do tipo Comercial** (stories pela API só funcionam assim). O perfil ae.group._ já mostra "Seu painel / Ferramentas para empresas".
 
 ### 2. App na Meta
-1. Entre em https://developers.facebook.com, clique em **Meus apps → Criar app** e escolha o caso de uso do Instagram / tipo Empresa (a Meta muda os nomes de vez em quando).
-2. Adicione o produto **Instagram** e abra a **API com login do Instagram** (Instagram API with Instagram Login).
-3. Adicione a conta ae.group._ como **testador do Instagram** e aceite o convite no app do Instagram (Configurações → Apps e sites).
-4. Em **Gerar tokens de acesso**, gere o token da conta com as permissões `instagram_business_basic` e `instagram_business_content_publish`.
-5. Se o token for de curta duração (1 hora), troque por um de **longa duração (60 dias)**, como explica a documentação "Long-lived access tokens".
-6. Anote o **ID da conta do Instagram** que aparece junto ao token.
+1. Em https://developers.facebook.com, crie um app com o caso de uso **Manage messaging & content on Instagram** (a Meta muda os nomes de vez em quando).
+2. Adicione a conta ae.group._ como **testador do Instagram** e aceite o convite em https://www.instagram.com/accounts/manage_access/.
+3. Em **Casos de uso → Personalizar → API setup with Unified login**, conecte um **portfólio empresarial**.
+4. Clique em **Create new configuration** com as permissões `instagram_basic` e `instagram_content_publish`, escolha a validade do token e informe uma **Redirect URL** `https://` sua.
+5. Em **Generate access tokens**, adicione a conta e clique em **Generate token**. O token só aparece uma vez.
 
-Enquanto o app estiver em modo de desenvolvimento, ele funciona para contas que têm função no app (a sua). A revisão da Meta costuma ser exigida só para usar com contas de terceiros.
+Para a própria conta, o acesso padrão (Standard Access) basta; não precisa de revisão da Meta.
 
-### 3. Testar no computador
+### 3. Conferir o token no computador (PowerShell, uma linha por vez)
 ```
-export IG_ACCESS_TOKEN="seu_token"
-export IG_USER_ID="id_da_conta"
+$s = Read-Host "Token do Instagram" -AsSecureString
+$env:IG_ACCESS_TOKEN = [System.Net.NetworkCredential]::new('', $s).Password
 python publicar.py --quem-sou-eu
 ```
-Deve aparecer `ae.group._` e `BUSINESS`.
+Deve aparecer `ae.group._` e o valor de `IG_USER_ID`.
 
 ### 4. GitHub
 1. Crie um repositório **público** e suba todo o conteúdo desta pasta (a Meta precisa baixar as imagens por um endereço público).
@@ -52,7 +51,7 @@ Para publicar só um item de teste: `python publicar.py --id 2027-01-02-post1`. 
 - Limite da Meta: 100 publicações por dia. Aqui são 3.
 
 ## Manutenção
-- **Token:** vale 60 dias. A cada ~50 dias rode `python renovar_token.py` e atualize o secret `IG_ACCESS_TOKEN`.
+- **Token:** a validade é a escolhida na configuração do Unified Login. Antes de vencer, gere um novo no painel e atualize o secret `IG_ACCESS_TOKEN`. Ele também deixa de funcionar se o app sair do portfólio empresarial.
 - **Novo conteúdo:** coloque o JPEG (até 8 MB) em `media/` e adicione um item em `agenda.json`.
 - **Privacidade:** as imagens ficam visíveis no repositório público antes de irem ao ar. Se isso for um problema, hospede a pasta `media/` em outro endereço público (por exemplo, no site da HostGator) e defina `IMAGE_BASE_URL`.
 - Nunca coloque o token no código nem envie por chat. Use só os secrets.

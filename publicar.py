@@ -10,8 +10,8 @@ Uso:
 import argparse, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
-HOST = os.environ.get("GRAPH_HOST", "https://graph.instagram.com").rstrip("/")
-VERSAO = os.environ.get("GRAPH_VERSION", "v21.0")
+HOST = os.environ.get("GRAPH_HOST", "https://graph.facebook.com").rstrip("/")  # Instagram API com Unified Login
+VERSAO = os.environ.get("GRAPH_VERSION", "v27.0")
 MAX_POR_EXECUCAO = int(os.environ.get("MAX_POR_EXECUCAO", "4"))
 PUBLICAR_INTERATIVOS = os.environ.get("PUBLICAR_STORIES_INTERATIVOS", "false").lower() == "true"
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -71,7 +71,12 @@ def main():
 
     token, ig_id = os.environ.get("IG_ACCESS_TOKEN", ""), os.environ.get("IG_USER_ID", "")
     if a.quem_sou_eu:
-        print(json.dumps(api("GET", "me", {"fields": "user_id,username,account_type"}, token), ensure_ascii=False, indent=2))
+        # O token do Unified Login é de um usuário do sistema: as contas vêm por este caminho, não por /me.
+        contas = api("GET", "me/assigned_instagram_accounts", {"fields": "id,username"}, token).get("data", [])
+        if not contas:
+            sys.exit("O token funciona, mas não há conta do Instagram ligada a ele. Gere o token de novo escolhendo a conta.")
+        for c in contas:
+            print(f'Conta: {c.get("username")}   IG_USER_ID: {c["id"]}')
         return
     if not a.dry_run and not (token and ig_id):
         sys.exit("Defina IG_ACCESS_TOKEN e IG_USER_ID.")
